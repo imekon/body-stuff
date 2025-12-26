@@ -1,0 +1,20 @@
+[gd_scene load_steps=4 format=3 uid="uid://8s1ohn3wbiid"]
+
+[ext_resource type="Texture2D" uid="uid://crwq10jtsgslo" path="res://images/rock.png" id="1_1di36"]
+[ext_resource type="Script" uid="uid://bjwhttbc1qyo4" path="res://scripts/rock.gd" id="1_mek2u"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_mek2u"]
+size = Vector2(200, 200)
+
+[node name="Rock" type="RigidBody2D"]
+contact_monitor = true
+max_contacts_reported = 1
+script = ExtResource("1_mek2u")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_mek2u")
+
+[node name="Sprite2D" type="Sprite2D" parent="CollisionShape2D"]
+texture = ExtResource("1_1di36")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
