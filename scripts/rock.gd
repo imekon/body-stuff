@@ -7,4 +7,4 @@ func _ready():
 	apply_impulse(Vector2(0, -ACCELERATION).rotated(deg_to_rad(angle)), Vector2())
 
 func _on_body_entered(body: Node) -> void:
-	print("rock has been entered: ", body.name)
+	print("rock ", name, " has been entered: ", body.name)
